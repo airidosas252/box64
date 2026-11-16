@@ -213,7 +213,7 @@ void my_cpuid(x64emu_t* emu)
                         | (BOX64ENV(cputype)?0:1)<<9    // Enhanced REP MOVSB   // is it a good idea?
                         | 1<<10 //INVPCID (priviledge instruction
                         | (BOX64ENV(cputype)?0:1)<<13 // Deprecates FPU CS and FPU DS
-                        | 0<<18 // RDSEED
+                        | (BOX64ENV(avx) == 2)<<18 // RDSEED
                         | (BOX64ENV(avx) == 2)<<19 //ADX
                         | 1<<23 // CLFLUSHOPT
                         | 1<<24 // CLWB
