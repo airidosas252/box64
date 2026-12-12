@@ -64,8 +64,9 @@ NTSTATUS WINAPI ProcessInit(void)
 #endif
 
     InitializeSystemInfo();
-    // as computeRDTSC on Linux: RDTSC reports the slow hardware counter at 2 GHz or more, and CPUID with it
-    while ((box64_sysinfo.frequency << box64_rdtsc_shift) < 2000000000 && box64_rdtsc_shift < 31)
+    // RDTSC reports the slow hardware counter doubled up to 1 GHz or more, and CPUID with it. Not 2 GHz as on
+    // Linux: Proton's wineboot writes ~MHz with the same 1 GHz rule and games time themselves with that value
+    while ((box64_sysinfo.frequency << box64_rdtsc_shift) < 1000000000 && box64_rdtsc_shift < 31)
         ++box64_rdtsc_shift;
     box64_sysinfo.frequency <<= box64_rdtsc_shift;
 #ifdef DYNAREC
