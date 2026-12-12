@@ -12,6 +12,8 @@
 #ifdef _WIN32
 #include <windows.h>
 #include "freq.h"
+
+NTSYSAPI ULONG WINAPI NtGetCurrentProcessorNumber(void);
 #endif
 
 #ifndef _WIN32
@@ -237,6 +239,8 @@ uint32_t helper_getcpu(x64emu_t* emu)
         return (node & 0xff) << 12 | (cpu & 0xff);
 #endif
 #endif
+#else
+    return NtGetCurrentProcessorNumber();
 #endif
     return box64_sysinfo.ncpu;
 }
