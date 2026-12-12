@@ -112,6 +112,15 @@ uintptr_t dynarec64_0F(dynarec_arm_t* dyn, uintptr_t addr, uintptr_t ip, int nin
                     if(box64_rdtsc_shift) {
                         LSLx(x1, x1, box64_rdtsc_shift);
                     }
+                    #ifdef BOX64EC
+                    if(BOX64ENV(rdtsc_inv)) {
+                        // x86 never reads the same TSC twice: return at least the last value plus one
+                        LDRx_U12(x2, xEmu, offsetof(x64emu_t, last_tsc));
+                        CMPSx_REG(x1, x2);
+                        CSINCx(x1, x1, x2, cHI);
+                        STRx_U12(x1, xEmu, offsetof(x64emu_t, last_tsc));
+                    }
+                    #endif
                     LSRx(xRDX, x1, 32);
                     MOVw_REG(xRAX, x1);   // wipe upper part
                     CALL_(const_helper_getcpu, x1, x3);
@@ -609,6 +618,15 @@ uintptr_t dynarec64_0F(dynarec_arm_t* dyn, uintptr_t addr, uintptr_t ip, int nin
             if(box64_rdtsc_shift) {
                 LSLx(x1, x1, box64_rdtsc_shift);
             }
+            #ifdef BOX64EC
+            if(BOX64ENV(rdtsc_inv)) {
+                // x86 never reads the same TSC twice: return at least the last value plus one
+                LDRx_U12(x2, xEmu, offsetof(x64emu_t, last_tsc));
+                CMPSx_REG(x1, x2);
+                CSINCx(x1, x1, x2, cHI);
+                STRx_U12(x1, xEmu, offsetof(x64emu_t, last_tsc));
+            }
+            #endif
             LSRx(xRDX, x1, 32);
             MOVw_REG(xRAX, x1);   // wipe upper part
             break;

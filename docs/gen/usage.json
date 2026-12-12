@@ -1831,7 +1831,7 @@
       },
       {
         "key": "1",
-        "description": "Report Invariant TSC bit in CPUID leaf 0x80000007 for Intel CPU type.",
+        "description": "Report Invariant TSC bit in CPUID leaf 0x80000007 for Intel CPU type. On Box64EC, also make RDTSC strictly increasing, like real x86.",
         "default": false
       }
     ]

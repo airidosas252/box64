@@ -145,6 +145,13 @@ uintptr_t Run0F(x64emu_t *emu, rex_t rex, uintptr_t addr, int *step)
                     tmp64u = ReadTSC(emu);
                     if(box64_rdtsc_shift)
                         tmp64u<<=box64_rdtsc_shift;
+                    #ifdef BOX64EC
+                    if(BOX64ENV(rdtsc_inv)) {
+                        if(tmp64u <= emu->last_tsc)
+                            tmp64u = emu->last_tsc + 1;
+                        emu->last_tsc = tmp64u;
+                    }
+                    #endif
                     R_RAX = tmp64u & 0xffffffff;
                     R_RDX = tmp64u >> 32;
                     R_RCX = helper_getcpu(emu);
@@ -478,6 +485,14 @@ uintptr_t Run0F(x64emu_t *emu, rex_t rex, uintptr_t addr, int *step)
             tmp64u = ReadTSC(emu);
             if(box64_rdtsc_shift)
                 tmp64u<<=box64_rdtsc_shift;
+            #ifdef BOX64EC
+            if(BOX64ENV(rdtsc_inv)) {
+                // x86 never reads the same TSC twice
+                if(tmp64u <= emu->last_tsc)
+                    tmp64u = emu->last_tsc + 1;
+                emu->last_tsc = tmp64u;
+            }
+            #endif
             R_RDX = tmp64u>>32;
             R_RAX = tmp64u&0xFFFFFFFF;
             break;

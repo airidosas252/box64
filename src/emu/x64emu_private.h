@@ -152,6 +152,7 @@ typedef struct x64emu_s {
     uint32_t    live_mxcsr;
     uint32_t    live_fpcr;
     uint32_t    live_fpsr;
+    uint64_t    last_tsc;           // last RDTSC value, kept strictly increasing with BOX64_RDTSC_INV
     #endif
     // local selector handling
     base_segment_t  segldt[16];

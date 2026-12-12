@@ -430,7 +430,7 @@ Path to the rc file to load.
 Report Invariant TSC bit in CPUID for Intel CPU type. Available in WowBox64 and Box64EC.
 
  * 0: Do not report Invariant TSC for Intel CPU type (default). [Default]
- * 1: Report Invariant TSC bit in CPUID leaf 0x80000007 for Intel CPU type.
+ * 1: Report Invariant TSC bit in CPUID leaf 0x80000007 for Intel CPU type. On Box64EC, also make RDTSC strictly increasing, like real x86.
 
 ### BOX64_RESERVE_HIGH
 
