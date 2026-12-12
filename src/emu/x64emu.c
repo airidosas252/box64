@@ -1691,10 +1691,9 @@ void free_tlsdatasize(void* p)
 uintptr_t GetSegmentBaseEmu(x64emu_t* emu, int seg)
 {
 #ifdef BOX64EC
-    if (seg == _GS)
-        return emu->win64_teb;
-    if (seg == _FS)
-        return emu->segs_offs[_FS];
+    // segs_offs holds the TEB for GS unless the guest moved it with WRGSBASE, same as the dynarec reads it
+    if (seg == _GS || seg == _FS)
+        return emu->segs_offs[seg];
 #endif
     if(emu->segs[seg]) {
         emu->segs_offs[seg] = (uintptr_t)GetSegmentBase(emu, emu->segs[seg]);
